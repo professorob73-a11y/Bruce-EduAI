@@ -1,48 +1,29 @@
-import streamlit it stays
+import streamlit as st
 
 st.set_page_config(
     page_title="Bruce EduAI",
-    page_icon="🎓",
-    layout="centered"
+    page_icon="🎓"
 )
 
 st.title("🎓 Bruce EduAI")
 
 st.subheader("Learn Better. Teach Smarter. Achieve More.")
 
-st.write("""
-Welcome to Bruce EduAI!
-
-Your intelligent educational assistant.
-Helping students learn and teachers teach better.
-""")
-
-st.divider()
-
-st.header("Ask Bruce EduAI")
+st.write("Welcome to your educational AI assistant!")
 
 level = st.selectbox(
-    "Select your educational level:",
-    [
-        "Basic School",
-        "Senior High School",
-        "College of Education",
-        "University",
-        "Teacher"
-    ]
+    "Choose your educational level",
+    ["Basic School", "SHS", "College of Education", "University", "Teacher"]
 )
 
-question = st.text_area("Enter your educational question:")
+question = st.text_area("Ask your educational question")
 
 if st.button("Submit Question"):
     if question:
         st.success("Your question has been received!")
         st.write("Educational Level:", level)
         st.write("Your Question:", question)
-        st.info("AI intelligence will be connected in the next stage.")
     else:
         st.warning("Please enter a question.")
-
-st.divider()
 
 st.caption("Created by Osei Bruce | Bruce EduAI")
