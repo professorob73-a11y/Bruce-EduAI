@@ -38,7 +38,6 @@ if st.button("Submit Question"):
             st.markdown(response.output_text)
 
         except Exception as e:
-    st.error(f"Error: {type(e).__name__}: {e}")
-            
-    else:
+            st.error(f"Error: {type(e).__name__}: {e}")       
+           
         st.warning("Please enter a question.")
