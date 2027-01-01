@@ -22,7 +22,10 @@ level = st.selectbox(
         "Teacher"
     ]
 )
-
+File "app.py", line 25
+    st.title("Bruce EduAI"
+                         ^
+SyntaxError: invalid syntax
 question = st.text_area("What would you like to learn today?")
 
 if st.button("Submit Question"):
