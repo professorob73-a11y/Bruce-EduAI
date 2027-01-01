@@ -37,7 +37,8 @@ if st.button("Submit Question"):
             st.success("Bruce EduAI's Answer")
             st.markdown(response.output_text)
 
-        except Exception:
-            st.error("Unable to generate an answer. Check your API settings and logs.")
+        except Exception as e:
+    st.error(f"Error: {type(e).__name__}: {e}")
+            
     else:
         st.warning("Please enter a question.")
