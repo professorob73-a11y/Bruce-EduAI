@@ -14,40 +14,23 @@ st.write("Welcome to your personal educational AI assistant.")
 
 level = st.selectbox(
     "Select your educational level",
-    [
-        "Basic School",
-        "Senior High School",
-        "College of Education",
-        "University",
-        "Teacher"
-    ]
+    ["Basic School", "Senior High School",
+     "College of Education", "University", "Teacher"]
 )
-File "app.py", line 25
-    st.title("Bruce EduAI"
-                         ^
-SyntaxError: invalid syntax
+
 question = st.text_area("What would you like to learn today?")
 
 if st.button("Submit Question"):
-    if not question.strip():
-        st.warning("Please enter your question.")
-    else:
+    if question.strip():
         try:
             client = OpenAI(
                 api_key=st.secrets["OPENAI_API_KEY"]
             )
 
-            with st.spinner("Bruce EduAI is preparing your answer..."):
+            with st.spinner("Preparing your answer..."):
                 response = client.responses.create(
                     model="gpt-6.3-astra",
-                    instructions=f"""
-                    You are Bruce EduAI, an educational assistant.
-                    The learner's level is {level}.
-
-                    Explain topics clearly and accurately.
-                    Use simple language and relevant examples.
-                    Help students and teachers understand their subjects.
-                    """,
+                    instructions=f"You are Bruce EduAI. Explain clearly to a learner at {level} level. Use simple language and examples.",
                     input=question
                 )
 
@@ -55,7 +38,6 @@ if st.button("Submit Question"):
             st.markdown(response.output_text)
 
         except Exception:
-            st.error(
-                "Unable to generate an answer. "
-                "Please check the API settings or app logs."
-            )
+            st.error("Unable to generate an answer. Check your API settings and logs.")
+    else:
+        st.warning("Please enter a question.")
